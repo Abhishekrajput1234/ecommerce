@@ -1,5 +1,6 @@
 import Header from "../components/Header"
 import Hero from "../components/Hero"
+import Category from "../components/Category"
 import Product from "../components/Product"
 import FeatureProducts from "../components/FeatureProduct"
 import WhyChooseUs from "../components/WhyChooseUs"
@@ -20,6 +21,9 @@ export default function Home({setBuyproduct, setCart, cart}){
    <FeatureProducts setBuyproduct={setBuyproduct}
    setCart={setCart}
     cart={cart} />
+
+    <Category/>
+    
     <Product 
     setBuyproduct={setBuyproduct}
     setCart={setCart}

@@ -174,29 +174,48 @@ export default function Product({ setBuyproduct, setCart, cart }) {
             </div>
 
             {/* Pagination Buttons */}
-            <div className="flex max-w-7xl  justify-end items-center gap-5 my-10 ">
+       
+{/* Outlined Pagination */}
 
-                <button
-                    onClick={previousPage}
-                    disabled={currentPage === 1}
-                    className="bg-gray-700 text-white px-6 py-2 rounded-lg disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-gray-900"
-                >
-                    Previous
-                </button>
+<div className="flex justify-center items-center gap-2 mt-10">
 
-                <span className="font-bold text-lg">
-                    Page {currentPage} of {totalPages}
-                </span>
+    {/* Previous Button */}
+    <button
+        onClick={previousPage}
+        disabled={currentPage === 1}
+        className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
+    >
+        Previous
+    </button>
 
-                <button
-                    onClick={nextPage}
-                    disabled={currentPage === totalPages}
-                    className="bg-blue-600 text-white px-6 py-2 rounded-lg disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-blue-800"
-                >
-                    Next
-                </button>
+    {/* Page Numbers */}
+    {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
 
-            </div>
+        <button
+            key={page}
+            onClick={() => setCurrentPage(page)}
+            className={`px-4 py-2 border rounded-md transition ${
+                currentPage === page
+                    ? "bg-blue-600 text-white border-blue-600"
+                    : "border-gray-300 text-gray-700 hover:bg-gray-100"
+            }`}
+        >
+            {page}
+        </button>
+
+    ))}
+
+    {/* Next Button */}
+    <button
+        onClick={nextPage}
+        disabled={currentPage === totalPages}
+        className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed"
+    >
+        Next
+    </button>
+
+</div>
+
 
         </>
     );

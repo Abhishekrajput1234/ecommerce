@@ -90,6 +90,74 @@ const getproducts = async (req, res) => {
     }
 };
 
+
+// category products
+
+const getcategoryproducts = async (req,res)=>{
+
+    try{
+
+        // 1.  define all categories 
+
+        const categories = ["Boys","Girls","Electronics"]
+
+         // 2. Count products in each category
+        const categoryData = await Promise.all(
+
+            categories.map(async (category) => {
+
+                const totalProducts = await productlist.countDocuments({
+                    category: category
+                });
+
+                // 3. Return category details
+                return {
+                    category: category,
+                    totalProducts: totalProducts
+                };
+
+            })
+
+        );
+
+
+        // 4. Send response
+        return res.status(200).json({
+
+            success: true,
+            message: "Categories fetched successfully",
+            categories: categoryData
+
+        });
+
+
+
+    }
+
+   catch (error) {
+
+        console.log("Get Categories Error:", error);
+
+        return res.status(500).json({
+
+            success: false,
+            message: "Failed to fetch categories",
+            error: error.message
+
+        });
+
+    }
+
+};
+
+
+
+
+
+
+
+
+
 // Delete ALL products
 const deleteAllProducts = async (req, res) => {
     try {
@@ -112,16 +180,10 @@ const deleteAllProducts = async (req, res) => {
 
 
 
-    
-
-
-
-
-
-
-
 module.exports = {
     bulkUploadProducts,
     getproducts,
+    getcategoryproducts,
     deleteAllProducts
+    
 };

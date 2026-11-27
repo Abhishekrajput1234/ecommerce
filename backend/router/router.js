@@ -1,6 +1,6 @@
 const express = require("express")
 const {registerUser,loginUser,deleteuser} = require("../controller/userregister")  
-const {bulkUploadProducts,getproducts,deleteAllProducts}  = require("../controller/productcontroller")
+const {bulkUploadProducts,getproducts,getcategoryproducts,deleteAllProducts}  = require("../controller/productcontroller")
 const getfeatureproducts = require("../controller/featureproducts")
 const checkout = require("../controller/checkout")
 const {createDeal,getDeals,deletedeal} = require("../controller/deal")
@@ -24,6 +24,7 @@ router.post("/register",registerUser)
 router.post("/login",loginUser)
 router.delete("/delete",deleteuser)
 router.get("/getfeatureproducts",getfeatureproducts)
+router.get("/getcategoryproducts",getcategoryproducts)
 router.post(
     "/products",
     upload.single("file"),
