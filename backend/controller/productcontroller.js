@@ -56,39 +56,94 @@ const bulkUploadProducts = async (req, res) => {
 };
 
 
-const getproducts = async (req, res) => {
-    try {
-        // Get page and limit from URL
-        const page = Number(req.query.page) || 1;
-        const limit = Number(req.query.limit) || 8;
 
-        // Calculate skip
+const getproducts = async (req, res) => {
+
+    try {
+
+        // 1. Get pagination values
+        const page = Math.max(1, Number(req.query.page) || 1);
+
+        const limit = Math.min(
+            50,
+            Math.max(1, Number(req.query.limit) || 8)
+        );
+
+        // 2. Get category from URL
+        const category = req.query.category;
+
+        // 3. Create filter object
+        let filter = {};
+
+        // 4. Check category
+        if (category) {
+
+            const allowedCategories = [
+                "Boys",
+                "Girls",
+                "Electronics"
+            ];
+
+            if (!allowedCategories.includes(category)) {
+
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid category"
+                });
+
+            }
+
+            filter.category = category;
+
+        }
+
+        // 5. Calculate skip
         const skip = (page - 1) * limit;
 
-        // Total products
-        const totalProducts = await productlist.countDocuments();
+        // 6. Count products according to category
+        const totalProducts = await productlist.countDocuments(filter);
 
-        // Fetch products for current page
+        // 7. Calculate total pages
+        const totalPages = Math.ceil(totalProducts / limit);
+
+        // 8. Fetch products
         const productget = await productlist
-            .find()
+            .find(filter)
+            .sort({ _id: 1 })
             .skip(skip)
             .limit(limit);
 
-        res.status(200).json({
+        // 9. Send response
+        return res.status(200).json({
+
             success: true,
+
+            message: category
+                ? `${category} products fetched successfully`
+                : "All products fetched successfully",
+
             productget,
             currentPage: page,
-            totalPages: Math.ceil(totalProducts / limit),
+            totalPages,
             totalProducts
+
         });
 
     } catch (error) {
-        res.status(500).json({
+
+        console.log("Get Products Error:", error);
+
+        return res.status(500).json({
+
             success: false,
             message: error.message
+
         });
+
     }
+
 };
+
 
 
 // category products

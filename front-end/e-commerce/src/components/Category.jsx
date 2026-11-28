@@ -1,7 +1,10 @@
 
 import React, { useState, useEffect } from "react";
+import {useNavigate} from "react-router-dom"
 
 export default function ShopByCategory() {
+
+    const navigate = useNavigate();
 
     // Store category data
     const [categories, setCategories] = useState([]);
@@ -77,40 +80,39 @@ const data = await response.json();
 
             <div className=" max-w-7xl mx-auto  grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                {categories.map((item) => (
+             {categories.map((item) => (
 
-                    <div
-                        key={item.category}
-                        className="relative h-72 rounded-xl overflow-hidden group cursor-pointer"
-                    >
+    <div
+        key={item.category}
+        onClick={() => navigate(`/category/${item.category}`)}
+        className="relative h-72 rounded-xl overflow-hidden group cursor-pointer"
+    >
 
-                        {/* Category Image */}
-                        <img
-                            src={categoryImages[item.category]}
-                            alt={item.category}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                        />
+        <img
+            src={categoryImages[item.category]}
+            alt={item.category}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
 
-                        {/* Overlay */}
-                        <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white">
+        <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white">
 
-                            <h3 className="text-2xl font-bold">
-                                {item.category}
-                            </h3>
+            <h3 className="text-2xl font-bold">
+                {item.category}
+            </h3>
 
-                            <p className="mt-2">
-                                {item.totalProducts} Products
-                            </p>
+            <p className="mt-2">
+                {item.totalProducts} Products
+            </p>
 
-                            <button className="mt-4 bg-orange-500 px-6 py-2 rounded-md hover:bg-orange-600">
-                                Shop Now
-                            </button>
+            <button className="mt-4 bg-orange-500 px-6 py-2 rounded-md hover:bg-orange-600">
+                Shop Now
+            </button>
 
-                        </div>
+        </div>
 
-                    </div>
+    </div>
 
-                ))}
+))}
 
             </div>
 

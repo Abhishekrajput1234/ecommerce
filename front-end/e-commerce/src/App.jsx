@@ -13,6 +13,7 @@ import OrderSuccess from "./pages/OrderSuccess"
 import Deal from "./pages/Deal"
 import Contact from "./pages/Contact"
 import About from "./pages/About"
+import Boyproduct from "./pages/Boyproduct"
 
 
 
@@ -67,6 +68,10 @@ useEffect(() => {
     <Route path="/deal" element={<Deal/>}/>
     <Route path="/contact" element={<Contact/>}/>
     <Route path="/about" element={<About/>}/>
+    <Route
+    path="/category/Boys"
+    element={<Boyproduct/>}
+/>
    
   </Routes>
   
