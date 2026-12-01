@@ -14,6 +14,8 @@ import Deal from "./pages/Deal"
 import Contact from "./pages/Contact"
 import About from "./pages/About"
 import Boyproduct from "./pages/Boyproduct"
+import Electronic from "./pages/Electronic"
+import Girl from "./pages/Girl"
 
 
 
@@ -72,6 +74,8 @@ useEffect(() => {
     path="/category/Boys"
     element={<Boyproduct/>}
 />
+<Route path="/category/Electronics" element={<Electronic/>}/>
+<Route path="/category/Girls" element={<Girl/>}/>
    
   </Routes>
   

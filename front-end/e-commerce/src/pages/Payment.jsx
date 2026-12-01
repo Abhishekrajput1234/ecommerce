@@ -1,111 +1,206 @@
-import {useState} from "react"
-import {useNavigate} from "react-router-dom"
-export default function Payment(){
 
-    const[paymentMethod,setPaymentMethod]=useState("")
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-    const navigate = useNavigate()
+export default function Payment() {
 
-    const placeorder=()=>{
+    const [paymentMethod, setPaymentMethod] = useState("");
 
-        if(!paymentMethod){
-            alert("please select payment method")
+    const navigate = useNavigate();
+
+    const placeorder = () => {
+
+        if (!paymentMethod) {
+            alert("Please select payment method");
             return;
         }
 
-        else{
-            alert("order placed successfully with "+paymentMethod)
+        else {
+            alert("Order placed successfully with " + paymentMethod);
         }
 
-        console.log("Selected payment method:", paymentMethod)
+        console.log("Selected payment method:", paymentMethod);
 
-        navigate("/ordersuccess")
+        navigate("/ordersuccess");
+    };
 
-        
-    }
+    return (
+        <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4 py-10">
 
-    
+            {/* Payment Container */}
+            <div className="bg-white w-full max-w-lg rounded-2xl shadow-xl p-6 sm:p-10">
 
-    return(<>
+                {/* Heading */}
+                <div className="text-center mb-8">
 
-    <div className="bg-gray-100 min-h-screen flex items-center justify-center p-8">
-    <div className="bg-white shadow-lg rounded-lg p-10 w-full md:max-w-md">
-    <h2 className="text-2xl text-gray-700 font-bold text-center mb-6 ">Payment Methods</h2>
+                    <div className="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="28"
+                            height="28"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            className="text-blue-600"
+                        >
+                            <rect x="2" y="5" width="20" height="14" rx="2" />
+                            <path d="M2 10h20" />
+                        </svg>
+                    </div>
 
-    <div className="space-y-4">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-gray-800">
+                        Payment Methods
+                    </h2>
 
-    <label
-  className={`border border-gray-400 rounded-lg p-4 flex items-center gap-3 cursor-pointer transition
-  ${paymentMethod === "COD"
-    ? "border-blue-500 bg-blue-50"
-    : "border-gray-300 hover:border-blue-300"}`}
->
-  <input
-    type="radio"
-    name="payment"
-    value="COD"
-    checked={paymentMethod === "COD"}
-    onChange={(e) => setPaymentMethod(e.target.value)}
-  />
-  <div>
-    <h3 className="font-semibold">Cash on Delivery</h3>
-    <p className="text-sm text-gray-500">
-      Pay when your order arrives
-    </p>
-  </div>
-</label>
+                    <p className="text-gray-500 text-sm mt-2">
+                        Select your preferred payment method
+                    </p>
 
-    <label 
-    className={` border border-gray-400 rounded-lg p-4 flex items-center gap-3 cursor-pointer transition 
-    ${paymentMethod === "UPI" 
-    ? "border-blue-500 bg-blue-50" : "border-gray-300 hover:border-blue-300"}`}
-    >
-    <input
-      type="radio"
-      name="payment"
-      value="UPI"
-      checked={paymentMethod === "UPI"}
-      onChange={(e) => setPaymentMethod(e.target.value)}
-    />
-    <div>
-    <h2 className="font-semibold">UPI Payment</h2>
-     <p className="text-sm text-gray-500">pay using your UPI ID</p>
-    </div>
-  
-  </label>
+                </div>
 
-  <label 
-    className={` border border-gray-400 rounded-lg p-4 flex items-center gap-3 cursor-pointer transition 
-    ${paymentMethod === "CARD" 
-    ? "border-blue-500 bg-blue-50" : "border-gray-300 hover:border-blue-300"}`}
-    >
-    <input
-      type="radio"
-      name="payment"
-      value="CARD"
-      checked={paymentMethod === "CARD"}
-      onChange={(e) => setPaymentMethod(e.target.value)}
-    />
-    <div>
-    <h2 className="font-semibold">Credit / Debit Card</h2>
-     <p className="text-sm text-gray-500">pay using your credit or debit card</p>
-    </div>
-  
-  </label>
 
-  </div>
+                {/* Payment Options */}
+                <div className="space-y-4">
 
-  <button
-  onClick={placeorder}
-  className="bg-blue-500 text-white px-4 py-2 rounded-lg capitalize
-   w-full hover:bg-blue-600 transition-colors duration-300 mt-5 cursor-pointer ">
-    place order
-  </button>
+                    {/* Cash on Delivery */}
+                    <label
+                        className={`flex items-center gap-4 p-5 rounded-xl border-2 cursor-pointer transition-all duration-300
+                        ${paymentMethod === "COD"
+                            ? "border-blue-500 bg-blue-50 shadow-sm"
+                            : "border-gray-200 hover:border-blue-300 hover:bg-gray-50"
+                        }`}
+                    >
 
-    </div>
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="COD"
+                            checked={paymentMethod === "COD"}
+                            onChange={(e) => setPaymentMethod(e.target.value)}
+                            className="w-5 h-5 accent-blue-600 cursor-pointer"
+                        />
 
-    </div>
-    
-    
-    </>)
+                        <div className="flex-1">
+
+                            <h3 className="font-semibold text-gray-800 text-base">
+                                Cash on Delivery
+                            </h3>
+
+                            <p className="text-sm text-gray-500 mt-1">
+                                Pay when your order arrives
+                            </p>
+
+                        </div>
+
+                        <span className="text-2xl">💵</span>
+
+                    </label>
+
+
+                    {/* UPI Payment */}
+                    <label
+                        className={`flex items-center gap-4 p-5 rounded-xl border-2 cursor-pointer transition-all duration-300
+                        ${paymentMethod === "UPI"
+                            ? "border-blue-500 bg-blue-50 shadow-sm"
+                            : "border-gray-200 hover:border-blue-300 hover:bg-gray-50"
+                        }`}
+                    >
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="UPI"
+                            checked={paymentMethod === "UPI"}
+                            onChange={(e) => setPaymentMethod(e.target.value)}
+                            className="w-5 h-5 accent-blue-600 cursor-pointer"
+                        />
+
+                        <div className="flex-1">
+
+                            <h3 className="font-semibold text-gray-800 text-base">
+                                UPI Payment
+                            </h3>
+
+                            <p className="text-sm text-gray-500 mt-1">
+                                Pay using your UPI ID
+                            </p>
+
+                        </div>
+
+                        <span className="text-2xl">📱</span>
+
+                    </label>
+
+
+                    {/* Credit / Debit Card */}
+                    <label
+                        className={`flex items-center gap-4 p-5 rounded-xl border-2 cursor-pointer transition-all duration-300
+                        ${paymentMethod === "CARD"
+                            ? "border-blue-500 bg-blue-50 shadow-sm"
+                            : "border-gray-200 hover:border-blue-300 hover:bg-gray-50"
+                        }`}
+                    >
+
+                        <input
+                            type="radio"
+                            name="payment"
+                            value="CARD"
+                            checked={paymentMethod === "CARD"}
+                            onChange={(e) => setPaymentMethod(e.target.value)}
+                            className="w-5 h-5 accent-blue-600 cursor-pointer"
+                        />
+
+                        <div className="flex-1">
+
+                            <h3 className="font-semibold text-gray-800 text-base">
+                                Credit / Debit Card
+                            </h3>
+
+                            <p className="text-sm text-gray-500 mt-1">
+                                Pay using your credit or debit card
+                            </p>
+
+                        </div>
+
+                        <span className="text-2xl">💳</span>
+
+                    </label>
+
+                </div>
+
+
+                {/* Place Order Button */}
+                <button
+                    onClick={placeorder}
+                    className="w-full mt-7 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-semibold py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
+                >
+                    Place Order
+                </button>
+
+
+                {/* Secure Payment Text */}
+                <div className="flex items-center justify-center gap-2 mt-5 text-gray-400 text-sm">
+
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                    >
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0110 0v4" />
+                    </svg>
+
+                    <span>Safe and Secure Checkout</span>
+
+                </div>
+
+            </div>
+
+        </div>
+    );
 }

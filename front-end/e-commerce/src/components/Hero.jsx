@@ -38,7 +38,7 @@ export default function Hero() {
             </button> */}
 
             <button
-              onClick={() => navigate("/register")}
+              onClick={() => navigate("/category/Boys")}
               className="bg-blue-600 text-white px-6 py-3 rounded-lg cursor-pointer font-semibold hover:bg-blue-700 transition"
             >
               Explore More

@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from "react";
-import {useNavigate} from "react-router-dom"
+import { useNavigate } from "react-router-dom";
 
 export default function ShopByCategory() {
 
@@ -27,19 +27,16 @@ export default function ShopByCategory() {
 
         try {
 
-           const response = await fetch(
-    `${import.meta.env.VITE_API_URL}/getcategoryproducts`
-);
+            const response = await fetch(
+                `${import.meta.env.VITE_API_URL}/getcategoryproducts`
+            );
 
-const data = await response.json();
-
-          
+            const data = await response.json();
 
             if (!response.ok || !data.success) {
                 throw new Error(data.message || "Failed to fetch categories");
             }
 
-            // Store API data in state
             setCategories(data.categories);
 
         } catch (error) {
@@ -62,57 +59,122 @@ const data = await response.json();
 
     // Loading UI
     if (loading) {
-        return <p className="text-center py-10">Loading categories...</p>;
+        return (
+            <div className="py-20 text-center">
+                <p className="text-gray-500 text-sm font-medium animate-pulse">
+                    Loading categories...
+                </p>
+            </div>
+        );
     }
 
     // Error UI
     if (error) {
-        return <p className="text-center py-10 text-red-500">{error}</p>;
+        return (
+            <div className="py-20 text-center">
+                <p className="text-red-500 font-medium">{error}</p>
+            </div>
+        );
     }
 
     return (
 
-        <section className="py-12 px-5 md:px-10">
+        <section className="bg-gray-50 py-16 px-5 md:px-10 lg:py-20">
 
-            <h2 className="text-3xl font-bold text-center mb-8">
-                Shop By Category
-            </h2>
+            <div className="max-w-7xl mx-auto">
 
-            <div className=" max-w-7xl mx-auto  grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* Section Heading */}
+                <div className="text-center mb-12">
 
-             {categories.map((item) => (
+                    <span className="inline-block text-orange-500 text-sm font-bold uppercase tracking-[3px] mb-3">
+                        Explore Our Collection
+                    </span>
 
-    <div
-        key={item.category}
-        onClick={() => navigate(`/category/${item.category}`)}
-        className="relative h-72 rounded-xl overflow-hidden group cursor-pointer"
-    >
+                    <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">
+                        Shop By Category
+                    </h2>
 
-        <img
-            src={categoryImages[item.category]}
-            alt={item.category}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-        />
+                    <p className="text-gray-500 mt-3 max-w-xl mx-auto text-sm md:text-base">
+                        Discover products from your favourite categories
+                        and find everything you need in one place.
+                    </p>
 
-        <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white">
+                    <div className="w-16 h-1 bg-orange-500 rounded-full mx-auto mt-5"></div>
 
-            <h3 className="text-2xl font-bold">
-                {item.category}
-            </h3>
+                </div>
 
-            <p className="mt-2">
-                {item.totalProducts} Products
-            </p>
 
-            <button className="mt-4 bg-orange-500 px-6 py-2 rounded-md hover:bg-orange-600">
-                Shop Now
-            </button>
+                {/* Category Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  gap-7">
 
-        </div>
+                    {categories.map((item) => (
 
-    </div>
+                        <div
+                            key={item.category}
+                            onClick={() => navigate(`/category/${item.category}`)}
+                            className="relative h-[350px] md:h-[400px] rounded-2xl overflow-hidden group cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500"
+                        >
 
-))}
+                            {/* Category Image */}
+                            <img
+                                src={categoryImages[item.category]}
+                                alt={item.category}
+                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            />
+
+
+                            {/* Dark Gradient Overlay */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/5 group-hover:from-black/90 transition-all duration-500"></div>
+
+
+                            {/* Top Category Label */}
+                            <div className="absolute top-5 left-5">
+
+                                <span className="bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full">
+                                    Explore Collection
+                                </span>
+
+                            </div>
+
+
+                            {/* Category Content */}
+                            <div className="absolute bottom-0 left-0 w-full p-6 md:p-8 text-white">
+
+                                <h3 className="text-3xl md:text-4xl font-extrabold tracking-wide capitalize transform transition-transform duration-500 group-hover:-translate-y-1">
+                                    {item.category}
+                                </h3>
+
+                                <p className="mt-2 text-gray-200 text-sm md:text-base">
+                                    {item.totalProducts} Products Available
+                                </p>
+
+
+                                {/* Shop Now Button */}
+                                <div className="mt-6">
+
+                                    <button className="inline-flex items-center gap-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold cursor-pointer px-6 py-3 rounded-lg transition-all duration-300 group-hover:gap-5 shadow-lg">
+
+                                        Shop Now
+
+                                        <span className="text-xl leading-none">
+                                            →
+                                        </span>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            {/* Hover Border */}
+                            <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-orange-400 transition-all duration-500 pointer-events-none"></div>
+
+                        </div>
+
+                    ))}
+
+                </div>
 
             </div>
 
