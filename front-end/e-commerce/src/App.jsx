@@ -16,6 +16,7 @@ import About from "./pages/About"
 import Boyproduct from "./pages/Boyproduct"
 import Electronic from "./pages/Electronic"
 import Girl from "./pages/Girl"
+import Footer from "./components/Footer"
 
 
 
@@ -47,7 +48,12 @@ useEffect(() => {
   return(<>
 
   <BrowserRouter>
+
+  <Header cart={cart}/>
+
+
   <Routes>
+
     <Route path="/"
 
     element={<Home 
@@ -72,12 +78,28 @@ useEffect(() => {
     <Route path="/about" element={<About/>}/>
     <Route
     path="/category/Boys"
-    element={<Boyproduct/>}
+   element={
+        <Boyproduct
+            setBuyproduct={setBuyproduct}
+            cart={cart}
+            setCart={setCart}
+        />
+    }
 />
-<Route path="/category/Electronics" element={<Electronic/>}/>
-<Route path="/category/Girls" element={<Girl/>}/>
+<Route path="/category/Electronics" element={<Electronic
+setBuyproduct={setBuyproduct}
+cart={cart}
+setCart={setCart}
+/>}/>
+<Route path="/category/Girls" element={<Girl
+setBuyproduct={setBuyproduct}
+cart={cart}
+setCart={setCart}
+/>}/>
    
   </Routes>
+
+  <Footer/>
   
   </BrowserRouter>
   
