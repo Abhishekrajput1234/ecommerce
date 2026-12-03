@@ -77,10 +77,29 @@ export default function FeatureProduct({ setBuyproduct, cart, setCart }) {
 
             <div className="max-w-7xl mx-auto px-4 py-8">
 
-                <h1 className="text-4xl text-gray-800 font-bold">
-                    <span className="text-gray-700">Featured </span>
-                    <span className="text-red-600">Products</span>
-                </h1>
+               
+{/* Featured Products Heading */}
+
+<div className="mb-9">
+
+    <div className="flex items-center gap-2 mb-2">
+        <span className="w-8 h-1 bg-red-600 rounded-full"></span>
+        <span className="text-red-600 text-sm font-bold uppercase tracking-widest">
+            Our Collection
+        </span>
+    </div>
+
+    <h1 className="text-3xl md:text-4xl text-gray-800 font-bold tracking-tight">
+        Featured <span className="text-red-600">Products</span>
+    </h1>
+
+    <p className="text-gray-500 text-sm md:text-base mt-2 max-w-xl leading-relaxed">
+        Explore our handpicked selection of popular products, featuring
+        great quality, amazing styles, and prices you'll love.
+    </p>
+
+</div>
+
 
                 {/* Product Grid */}
 
@@ -88,10 +107,24 @@ export default function FeatureProduct({ setBuyproduct, cart, setCart }) {
 
                     {featuredProducts.map((item) => (
 
-                        <div
-                            key={item._id}
-                            className="bg-white rounded-lg shadow-md p-3 overflow-hidden"
-                        >
+                      <div
+    key={item._id}
+    className="
+        bg-white
+        rounded-xl
+        p-4
+        overflow-hidden
+        border border-gray-100
+        shadow-[0_4px_15px_rgba(0,0,0,0.08)]
+        hover:shadow-[0_12px_30px_rgba(0,0,0,0.16)]
+        hover:-translate-y-2
+        hover:border-gray-200
+        transition-all
+        duration-300
+        ease-in-out
+        cursor-pointer
+    "
+>
 
                             <img
                                 src={item.image}

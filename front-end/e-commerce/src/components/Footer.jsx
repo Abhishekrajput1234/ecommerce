@@ -23,7 +23,7 @@ export default function Footer(){
           <h2 className="text-xl font-semibold mb-2">Quick Links</h2>
           <ul className="space-y-2 text-gray-300 cursor-pointer">
             <li><Link to="/">Home</Link></li>
-            <li><Link to="/products">Products</Link></li>
+            <li><Link to="/cateloge">Cateloge</Link></li>
             <li><Link to="/cart">Cart</Link></li>
             <li><Link to="/register">Register</Link></li>
           </ul>

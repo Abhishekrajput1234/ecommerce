@@ -17,6 +17,7 @@ import Boyproduct from "./pages/Boyproduct"
 import Electronic from "./pages/Electronic"
 import Girl from "./pages/Girl"
 import Footer from "./components/Footer"
+import Cateloge from "./pages/Cateloge"
 
 
 
@@ -95,6 +96,12 @@ setCart={setCart}
 setBuyproduct={setBuyproduct}
 cart={cart}
 setCart={setCart}
+/>}/>
+<Route path="/cateloge" element={<Cateloge
+setBuyproduct={setBuyproduct}
+cart={cart}
+setCart={setCart}
+
 />}/>
    
   </Routes>
