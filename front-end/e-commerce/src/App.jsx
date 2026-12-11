@@ -18,6 +18,7 @@ import Electronic from "./pages/Electronic"
 import Girl from "./pages/Girl"
 import Footer from "./components/Footer"
 import Cateloge from "./pages/Cateloge"
+import Adminlogin from "./pages/Adminlogin"
 
 
 
@@ -103,6 +104,7 @@ cart={cart}
 setCart={setCart}
 
 />}/>
+<Route path="/adminlogin" element={<Adminlogin/>}/>
    
   </Routes>
 

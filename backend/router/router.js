@@ -6,6 +6,7 @@ const checkout = require("../controller/checkout")
 const {createDeal,getDeals,deletedeal} = require("../controller/deal")
 const {trendingproduct,Addtrending} = require("../controller/trending")
 const contactuser = require("../controller/contactform")
+const AdminController = require("../controller/admin")
 
 
 const multer = require("multer");
@@ -40,6 +41,7 @@ router.get("/trending", trendingproduct)
 //router.delete("/productdelete", deleteproducts)
 router.put("/update/:id",Addtrending)
 router.post("/contact",contactuser)
+router.post("/admin",AdminController)
 
 
 
