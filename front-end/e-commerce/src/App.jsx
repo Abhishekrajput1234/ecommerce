@@ -19,6 +19,9 @@ import Girl from "./pages/Girl"
 import Footer from "./components/Footer"
 import Cateloge from "./pages/Cateloge"
 import Adminlogin from "./pages/Adminlogin"
+import Adminlayout from "./pages/Adminlayout"
+import Dashboard from "./pages/Dashboard"
+import Products from "./pages/Products"
 
 
 
@@ -105,6 +108,13 @@ setCart={setCart}
 
 />}/>
 <Route path="/adminlogin" element={<Adminlogin/>}/>
+
+
+<Route path="/adminlayout" element={<Adminlayout/>}>
+<Route path="dashboard" element={<Dashboard/>}/>
+<Route path="products" element={<Products/>}/>
+
+</Route>
    
   </Routes>
 
